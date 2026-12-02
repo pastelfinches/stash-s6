@@ -18,7 +18,7 @@ RUN \
       /etc/apt/keyrings && \
     gpg --dearmor -o /etc/apt/keyrings/jellyfin.gpg /ci/jellyfin_team.gpg.key
 
-FROM docker.io/library/python:3.13-slim-trixie AS final
+FROM docker.io/library/python:3.15-slim-trixie AS final
 # arguments
 ARG \
   DEBIAN_FRONTEND="noninteractive"
