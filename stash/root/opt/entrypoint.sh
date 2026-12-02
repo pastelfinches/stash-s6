@@ -24,8 +24,10 @@ runas() {
    if [[ $ROOTLESS -eq 1 ]] || [[ $PUID -eq 0 ]]; then
     "$@"
   else
-    # shellcheck disable=SC2068
-    dropprs "$CURUSR:$CURGRP:$AVGID" $@
+    # AVGID is an optional comma-separated list of supplementary GIDs
+    local groups=(--clear-groups)
+    [[ -n "${AVGID:-}" ]] && groups=(--groups="$AVGID")
+    setpriv --reuid="$CURUSR" --regid="$CURGRP" "${groups[@]}" --no-new-privs -- "$@"
   fi
 }
 

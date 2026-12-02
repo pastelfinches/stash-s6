@@ -2,7 +2,7 @@
 
 Running stash-s6 as a specific UID/GID can be accomplished in 2 ways
 ## environment PUID/ PGID/ AVGID
-This is the more widly used way, the container still starts with rootful permissions but dropped with [dropprs](https://github.com/feederbox826/dropprs). User is set via environment variables. user/ group_add will override this.
+This is the more widly used way, the container still starts with rootful permissions but dropped with [setpriv](https://man7.org/linux/man-pages/man1/setpriv.1.html) from util-linux. User is set via environment variables. user/ group_add will override this.
 
 eg: running as user 1000, group 2000, with additional group 3000
 ```

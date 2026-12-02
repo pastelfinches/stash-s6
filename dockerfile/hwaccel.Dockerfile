@@ -43,7 +43,6 @@ COPY stash/root/defaults /defaults
 COPY --from=stash --chmod=755 /usr/bin/stash /app/stash
 COPY --from=ghcr.io/astral-sh/uv:latest --chmod=755 /uv /bin/uv
 COPY --from=docker.io/mikefarah/yq /usr/bin/yq /usr/bin/yq
-COPY --from=ghcr.io/feederbox826/dropprs:latest /dropprs /bin/dropprs
 COPY --from=jellyfin-setup /etc/apt/sources.list.d/jellyfin.sources /etc/apt/sources.list.d/jellyfin.sources
 COPY --from=jellyfin-setup /etc/apt/keyrings/jellyfin.gpg /etc/apt/keyrings/jellyfin.gpg
 RUN \
