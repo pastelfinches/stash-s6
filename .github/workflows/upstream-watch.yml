@@ -19,7 +19,7 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       IMAGE: ghcr.io/${{ github.repository }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: check for a new stash release
         run: |
           latest=$(gh api repos/stashapp/stash/releases/latest --jq .tag_name)
@@ -39,7 +39,7 @@ jobs:
           git push origin HEAD:main
           # pushes made with GITHUB_TOKEN do not trigger workflows
           gh workflow run release.yml --ref main
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
       - name: check for a new stash development build
         run: |
           digest=$(curl -sf https://hub.docker.com/v2/repositories/stashapp/stash/tags/development | jq -er .digest)
