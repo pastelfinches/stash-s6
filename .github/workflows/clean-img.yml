@@ -1,6 +1,11 @@
 name: clean-images
 on:
   workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Log what would be deleted without deleting it
+        type: boolean
+        default: true
   schedule:
     - cron: '0 0 2 * *'
 
@@ -11,9 +16,12 @@ jobs:
   clean:
     runs-on: ubuntu-latest
     steps:
-      - uses: Chizkiyahu/delete-untagged-ghcr-action@main
+      # Deletes untagged versions of the named packages. Platform and
+      # attestation manifests that a tagged multi-arch index references
+      # count as in use and are kept.
+      - uses: dataaxiom/ghcr-cleanup-action@ac45a8c04b1eb4b27974ca79a0a74f344c93664b # v1.3.0
         with:
-          owner_type: user
           token: ${{ secrets.GITHUB_TOKEN }}
-          repository_owner: ${{ github.repository_owner }}
-          except_untagged_multiplatform: true
+          packages: stash-s6,stash-s6-cache
+          delete-untagged: true
+          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}
