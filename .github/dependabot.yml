@@ -4,6 +4,10 @@ updates:
     directory: /dockerfile
     schedule:
       interval: weekly
+    ignore:
+      # python minor bumps can break plugin requirements; take patches only
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
     groups:
       base-images:
         patterns: ["*"]
