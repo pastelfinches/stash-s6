@@ -4,6 +4,7 @@ updates:
     directory: /dockerfile
     schedule:
       interval: weekly
+    open-pull-requests-limit: 5
     ignore:
       # python minor bumps can break plugin requirements; take patches only
       - dependency-name: python
@@ -15,6 +16,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 5
     groups:
       actions:
         patterns: ["*"]
